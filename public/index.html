@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NPL48SM3"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevFest Kinshasa 2026 — Générateur de Badge Officiel</title>
+    <!-- Chargement de Tailwind CSS pour une mise en page moderne et responsive -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Polices Google Fonts (Plus Jakarta Sans & Inter) pour l'identité visuelle GDG -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        googleBlue: '#4285F4',
+                        googleRed: '#EA4335',
+                        googleYellow: '#FBBC04',
+                        googleGreen: '#34A853',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-900 text-slate-900 min-h-screen flex flex-col font-sans antialiased selection:bg-blue-100 selection:text-blue-900 relative overflow-x-hidden">
+
+    <!-- Arrière-plan photographique statique de la communauté GDG Kinshasa devant l'Orange Digital Center -->
+    <div id="siteBackdrop" class="fixed inset-0 -z-10 pointer-events-none overflow-hidden bg-slate-900">
+        <img id="siteBgImg" src="./6691.jpg" alt="Communauté DevFest Kinshasa devant l'Orange Digital Center"
+            class="w-full h-full object-cover object-center opacity-45">
+        <div class="absolute inset-0 bg-gradient-to-b from-slate-950/60 via-slate-900/50 to-slate-950/75"></div>
+    </div>
+
+    <!-- Barre de navigation supérieure -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <!-- Logo GDG Chevrons SVG -->
+                <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-slate-100 border border-slate-200">
+                    <svg class="w-6 h-6" viewBox="0 0 36 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12.5 3L3.5 12L12.5 21" stroke="#EA4335" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M23.5 3L32.5 12L23.5 21" stroke="#34A853" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12.5 3L7 8.5" stroke="#4285F4" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M23.5 21L29 15.5" stroke="#FBBC04" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-display font-bold text-lg tracking-tight text-slate-900">DevFest Kinshasa 2026</span>
+                        <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+                            GDG Kinshasa
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-500 hidden sm:block">Générateur officiel de visuel "J'y serai !"</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 text-xs font-medium text-slate-600 bg-slate-100 px-3 py-1.5 rounded-full">
+                <span class="w-2 h-2 rounded-full bg-googleGreen animate-pulse"></span>
+                <span>11 & 12 Déc. 2026 • ODC Kinshasa</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenu principal : 2 colonnes (Formulaire à gauche, Aperçu Canvas à droite) -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
+        
+        <!-- Bannière de notification (remplace alert()) -->
+        <div id="toastBanner" class="hidden mb-6 p-4 rounded-2xl bg-emerald-50/95 backdrop-blur-sm border border-emerald-200 text-emerald-800 flex items-center justify-between shadow-lg transition-all">
+            <div class="flex items-center gap-3">
+                <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <span id="toastMessage" class="text-sm font-medium">Votre badge haute définition (1080×1080px) a été téléchargé !</span>
+            </div>
+            <button type="button" onclick="hideToast()" class="text-emerald-600 hover:text-emerald-800 p-1 rounded-lg">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- COLONNE GAUCHE : FORMULAIRE DE PERSONNALISATION -->
+            <section class="lg:col-span-5 bg-white/95 backdrop-blur-md rounded-3xl border border-white/40 shadow-xl p-6 sm:p-7 space-y-6">
+                <div>
+                    <h1 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">Personnalisez votre badge</h1>
+                    <p class="text-sm text-slate-500 mt-1">Ajoutez votre photo et vos informations pour partager votre présence au DevFest Kinshasa.</p>
+                </div>
+
+                <!-- 1. Upload et cadrage de la photo -->
+                <div class="space-y-3">
+                    <label class="block text-sm font-semibold text-slate-800">1. Votre photo de profil</label>
+                    
+                    <div id="dropZone" class="relative border-2 border-dashed border-slate-300 hover:border-googleBlue bg-slate-50/70 hover:bg-blue-50/30 rounded-2xl p-5 text-center transition-all cursor-pointer group">
+                        <input type="file" id="photoInput" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" aria-label="Importer une photo">
+                        <div class="flex flex-col items-center justify-center gap-2">
+                            <div class="w-11 h-11 rounded-2xl bg-white shadow-sm border border-slate-200 flex items-center justify-center text-googleBlue group-hover:scale-105 transition-transform">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <div class="text-sm font-medium text-slate-700">
+                                <span class="text-googleBlue font-semibold">Cliquez pour importer</span> ou glissez une image
+                            </div>
+                            <p class="text-xs text-slate-400">PNG, JPG ou WebP • Portrait bien éclairé recommandé</p>
+                        </div>
+                    </div>
+
+                    <!-- Contrôles de zoom et position de la photo -->
+                    <div id="photoControls" class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Ajustement de la photo</span>
+                            <button type="button" id="resetPhotoBtn" class="text-xs font-medium text-googleBlue hover:underline">Réinitialiser</button>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <div class="flex justify-between text-xs text-slate-600 mb-1">
+                                    <span>Zoom</span>
+                                    <span id="zoomVal" class="font-medium">100%</span>
+                                </div>
+                                <input type="range" id="zoomRange" min="0.8" max="2.5" step="0.02" value="1" class="w-full accent-googleBlue cursor-pointer">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs text-slate-600 mb-1">
+                                    <span>Horizontal</span>
+                                    <span id="offsetXVal" class="font-medium">0</span>
+                                </div>
+                                <input type="range" id="offsetXRange" min="-150" max="150" step="1" value="0" class="w-full accent-googleBlue cursor-pointer">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs text-slate-600 mb-1">
+                                    <span>Vertical</span>
+                                    <span id="offsetYVal" class="font-medium">0</span>
+                                </div>
+                                <input type="range" id="offsetYRange" min="-150" max="150" step="1" value="0" class="w-full accent-googleBlue cursor-pointer">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Nom complet -->
+                <div class="space-y-1.5">
+                    <label for="fullNameInput" class="block text-sm font-semibold text-slate-800">2. Nom complet</label>
+                    <input type="text" id="fullNameInput" maxlength="36" placeholder="Ex: Don Tamfutu, Bastien MWAMBA" value=""
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-googleBlue/30 focus:border-googleBlue transition-all">
+                </div>
+
+                <!-- 3. Compétence / Rôle -->
+                <div class="space-y-2">
+                    <label for="skillInput" class="block text-sm font-semibold text-slate-800">3. Compétence / Domaine</label>
+                    <input type="text" id="skillInput" maxlength="44" placeholder="Ex: Développeur Flutter & IA, Vidéaste" value=""
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-googleBlue/30 focus:border-googleBlue transition-all">
+                    
+                    <!-- Suggestions rapides de compétences -->
+                    <div class="flex flex-wrap gap-1.5 pt-1">
+                        <button type="button" class="skill-chip text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-600 hover:text-googleBlue font-medium transition-colors" data-skill="Web & Cloud Developer">Web & Cloud</button>
+                        <button type="button" class="skill-chip text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-600 hover:text-googleBlue font-medium transition-colors" data-skill="Mobile Flutter / Android">Mobile / Flutter</button>
+                        <button type="button" class="skill-chip text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-600 hover:text-googleBlue font-medium transition-colors" data-skill="IA & Machine Learning">IA & Data</button>
+                        <button type="button" class="skill-chip text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-600 hover:text-googleBlue font-medium transition-colors" data-skill="UI/UX Product Designer">UI/UX Design</button>
+                        <button type="button" class="skill-chip text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-600 hover:text-googleBlue font-medium transition-colors" data-skill="Cybersécurité & Réseaux">Cybersécurité</button>
+                    </div>
+                </div>
+
+                <!-- 4. Statut actuel (champ libre vide par défaut avec suggestions rapides optionnelles) -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label for="statusInput" class="block text-sm font-semibold text-slate-800">4. Statut actuel</label>
+                        <span class="text-[11px] text-slate-400">Optionnel — masqué si vide</span>
+                    </div>
+                    <input type="text" id="statusInput" maxlength="34" value=""
+                        placeholder="Ex: Étudiant en Informatique, Freelance, Entrepreneur, Travailleur..."
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-googleGreen/30 focus:border-googleGreen transition-all">
+
+                    <!-- Suggestions rapides optionnelles -->
+                    <div class="flex flex-wrap gap-1.5 pt-1">
+                        <button type="button" class="status-chip text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-600 hover:text-emerald-700 font-medium transition-colors" data-status="Étudiant">Étudiant</button>
+                        <button type="button" class="status-chip text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-600 hover:text-emerald-700 font-medium transition-colors" data-status="Étudiante">Étudiante</button>
+                        <button type="button" class="status-chip text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-600 hover:text-emerald-700 font-medium transition-colors" data-status="Développeur Full-Stack">Développeur Full-Stack</button>
+                        <button type="button" class="status-chip text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-600 hover:text-emerald-700 font-medium transition-colors" data-status="Freelance">Freelance</button>
+                        <button type="button" class="status-chip text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-600 hover:text-emerald-700 font-medium transition-colors" data-status="Entrepreneur">Entrepreneur</button>
+                        <button type="button" class="status-chip text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-600 hover:text-emerald-700 font-medium transition-colors" data-status="Travailleur">Travailleur</button>
+                    </div>
+                </div>
+
+                <!-- 5. Thème visuel de l'affiche -->
+                <div class="space-y-2">
+                    <label class="block text-sm font-semibold text-slate-800">5. Thème de l'affiche</label>
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <button type="button" data-theme="light" class="theme-btn active p-2.5 rounded-xl border-2 border-googleBlue bg-blue-50/40 text-left transition-all">
+                            <div class="flex items-center gap-1.5 mb-1">
+                                <span class="w-3.5 h-3.5 rounded-full bg-white border border-slate-300"></span>
+                                <span class="text-xs font-bold text-slate-800">Clair GDG</span>
+                            </div>
+                            <p class="text-[11px] text-slate-500">Blanc cassé épuré</p>
+                        </button>
+                        <button type="button" data-theme="dark" class="theme-btn p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 text-left transition-all">
+                            <div class="flex items-center gap-1.5 mb-1">
+                                <span class="w-3.5 h-3.5 rounded-full bg-slate-900"></span>
+                                <span class="text-xs font-bold text-slate-800">Sombre Tech</span>
+                            </div>
+                            <p class="text-[11px] text-slate-500">Noir carbone</p>
+                        </button>
+                        <button type="button" data-theme="vibrant" class="theme-btn p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 text-left transition-all">
+                            <div class="flex items-center gap-1.5 mb-1">
+                                <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-googleBlue via-googleGreen to-googleYellow"></span>
+                                <span class="text-xs font-bold text-slate-800">DevFest Color</span>
+                            </div>
+                            <p class="text-[11px] text-slate-500">Accent Google</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 6. Arrière-plan photographique ODC Kinshasa -->
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <label for="bgOpacityRange" class="text-xs font-semibold uppercase tracking-wider text-slate-600">
+                            6. Photo d'arrière-plan (6691.jpg)
+                        </label>
+                        <span id="bgOpacityVal" class="text-xs font-bold text-googleBlue bg-blue-50 px-2 py-0.5 rounded-md">40%</span>
+                    </div>
+
+                    <div>
+                        <input type="range" id="bgOpacityRange" min="0" max="0.85" step="0.02" value="0.40"
+                            class="w-full accent-googleBlue cursor-pointer" aria-label="Visibilité de la photo d'arrière-plan">
+                        <div class="flex justify-between text-[11px] text-slate-400 mt-0.5">
+                            <span>Masqué (0%)</span>
+                            <span>Bien visible (40%)</span>
+                            <span>Intense (85%)</span>
+                        </div>
+                    </div>
+
+                    <div id="localBgNotice" class="hidden text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-2.5 leading-relaxed">
+                        Placez le fichier <strong>6691.jpg</strong> dans le même dossier que ce fichier HTML ou sélectionnez-le ci-dessous pour l'afficher en arrière-plan :
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 pt-1">
+                        <label class="flex-1 cursor-pointer inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-blue-50 text-xs font-semibold text-slate-700 hover:text-googleBlue border border-slate-200 transition-colors">
+                            <svg class="w-4 h-4 text-googleBlue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                            <span>Charger la photo 6691.jpg</span>
+                            <input type="file" id="customBgInput" accept="image/*" class="hidden">
+                        </label>
+                        <button type="button" id="resetBgBtn" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-100 text-xs font-medium text-slate-600 border border-slate-200 transition-colors">
+                            Recharger ./6691.jpg
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bouton d'export PNG HD -->
+                <div class="pt-2">
+                    <button type="button" id="downloadBtn" class="w-full py-4 px-6 rounded-2xl bg-googleBlue hover:bg-blue-600 active:scale-[0.99] text-white font-display font-bold text-base shadow-lg shadow-blue-500/25 flex items-center justify-center gap-3 transition-all cursor-pointer">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                        </svg>
+                        <span>Télécharger mon badge (PNG HD)</span>
+                    </button>
+                    <p class="text-center text-xs text-slate-400 mt-2.5">Format carré 1080 × 1080 px • Prêt pour LinkedIn, WhatsApp & Instagram</p>
+                </div>
+            </section>
+
+            <!-- COLONNE DROITE : APERÇU EN TEMPS RÉEL (CANVAS 1080x1080) -->
+            <section class="lg:col-span-7 flex flex-col items-center">
+                <div class="w-full max-w-[560px] bg-white/95 backdrop-blur-md p-3 sm:p-4 rounded-3xl border border-white/40 shadow-2xl">
+                    <div class="flex items-center justify-between px-2 pb-3">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-googleBlue"></span>
+                            Aperçu en direct (1080 × 1080 px)
+                        </span>
+                        <span class="text-xs font-medium text-slate-600">#DevFestKinshasa2026</span>
+                    </div>
+
+                    <!-- Conteneur du Canvas natif haute résolution -->
+                    <div class="relative w-full aspect-square rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shadow-inner">
+                        <canvas id="badgeCanvas" width="1080" height="1080" class="w-full h-full block"></canvas>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="border-t border-slate-200/80 bg-white/95 backdrop-blur-md py-5 mt-8 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+            <p>© 2026 <strong>GDG Kinshasa</strong> — Google Developer Groups Kinshasa. Tous droits réservés.</p>
+            <p>Événement : <strong>11 & 12 Décembre 2026 à 10h00</strong> • Orange Digital Center (ODC), Kinshasa</p>
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * Logique de génération du badge officiel DevFest Kinshasa 2026
+         * Utilise HTML5 Canvas 2D natif en 1080x1080px pour un rendu vectoriel et photo ultra-net.
+         */
+        const canvas = document.getElementById('badgeCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // État global de l'application
+        const state = {
+            fullName: 'Don Tamfutu',
+            skill: 'Flutter & Cloud DevOps Developer',
+            status: '',            // Vide par défaut : masqué sur le visuel tant que l'utilisateur n'écrit rien
+            theme: 'light',        // 'light', 'dark', 'vibrant'
+            userImage: null,
+            zoom: 1,
+            offsetX: 0,
+            offsetY: 0,
+            bgImage: null,
+            bgOpacity: 0.40
+        };
+
+        // Palette officielle Google / GDG
+        const GOOGLE_COLORS = {
+            blue: '#4285F4',
+            red: '#EA4335',
+            yellow: '#FBBC04',
+            green: '#34A853'
+        };
+
+        // Configuration des thèmes visuels
+        const THEMES = {
+            light: {
+                bg: '#F8FAFC',
+                cardBg: '#FFFFFF',
+                textPrimary: '#0F172A',
+                textSecondary: '#475569',
+                border: '#E2E8F0',
+                pillBg: '#EFF6FF',
+                pillText: '#1D4ED8',
+                footerBg: '#0F172A',
+                footerText: '#FFFFFF',
+                footerSub: '#94A3B8',
+                patternAlpha: 0.14
+            },
+            dark: {
+                bg: '#090D16',
+                cardBg: '#111827',
+                textPrimary: '#F8FAFC',
+                textSecondary: '#CBD5E1',
+                border: '#1E293B',
+                pillBg: '#1E293B',
+                pillText: '#60A5FA',
+                footerBg: '#020617',
+                footerText: '#FFFFFF',
+                footerSub: '#94A3B8',
+                patternAlpha: 0.18
+            },
+            vibrant: {
+                bg: '#EFF6FF',
+                cardBg: '#FFFFFF',
+                textPrimary: '#0F172A',
+                textSecondary: '#334155',
+                border: '#BFDBFE',
+                pillBg: '#FEF3C7',
+                pillText: '#B45309',
+                footerBg: '#1E3A8A',
+                footerText: '#FFFFFF',
+                footerSub: '#BFDBFE',
+                patternAlpha: 0.22
+            }
+        };
+
+        /**
+         * Dessine un rectangle aux coins arrondis
+         */
+        function roundRect(ctx, x, y, width, height, radius) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+        }
+
+        /**
+         * Dessine le logo officiel GDG (chevrons colorés)
+         */
+        function drawGDGLogo(ctx, x, y, scale = 1) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.scale(scale, scale);
+            ctx.lineWidth = 7;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            // Chevron gauche haut (Bleu)
+            ctx.strokeStyle = GOOGLE_COLORS.blue;
+            ctx.beginPath();
+            ctx.moveTo(22, 4);
+            ctx.lineTo(6, 20);
+            ctx.stroke();
+
+            // Chevron gauche bas (Rouge)
+            ctx.strokeStyle = GOOGLE_COLORS.red;
+            ctx.beginPath();
+            ctx.moveTo(6, 20);
+            ctx.lineTo(22, 36);
+            ctx.stroke();
+
+            // Chevron droit haut (Vert)
+            ctx.strokeStyle = GOOGLE_COLORS.green;
+            ctx.beginPath();
+            ctx.moveTo(42, 4);
+            ctx.lineTo(58, 20);
+            ctx.stroke();
+
+            // Chevron droit bas (Jaune)
+            ctx.strokeStyle = GOOGLE_COLORS.yellow;
+            ctx.beginPath();
+            ctx.moveTo(58, 20);
+            ctx.lineTo(42, 36);
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+        /**
+         * Dessine les motifs géométriques DevFest en arrière-plan
+         */
+        function drawBackgroundDecorations(ctx, t) {
+            ctx.save();
+            ctx.globalAlpha = t.patternAlpha;
+
+            // Grille de points subtile
+            ctx.fillStyle = state.theme === 'dark' ? '#64748B' : '#94A3B8';
+            for (let gx = 60; gx <= 1020; gx += 48) {
+                for (let gy = 60; gy <= 840; gy += 48) {
+                    ctx.beginPath();
+                    ctx.arc(gx, gy, 2.2, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            ctx.globalAlpha = state.theme === 'dark' ? 0.35 : 0.85;
+
+            // Pilule bleue haut-gauche
+            ctx.save();
+            ctx.translate(75, 190);
+            ctx.rotate(-0.35);
+            ctx.fillStyle = GOOGLE_COLORS.blue;
+            roundRect(ctx, -45, -14, 90, 28, 14);
+            ctx.fill();
+            ctx.restore();
+
+            // Cercle jaune haut-droite
+            ctx.fillStyle = GOOGLE_COLORS.yellow;
+            ctx.beginPath();
+            ctx.arc(985, 165, 26, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Demi-anneau rouge milieu-gauche
+            ctx.strokeStyle = GOOGLE_COLORS.red;
+            ctx.lineWidth = 14;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.arc(92, 520, 34, -0.4, 2.1);
+            ctx.stroke();
+
+            // Pilule verte milieu-droite
+            ctx.save();
+            ctx.translate(985, 490);
+            ctx.rotate(0.45);
+            ctx.fillStyle = GOOGLE_COLORS.green;
+            roundRect(ctx, -48, -14, 96, 28, 14);
+            ctx.fill();
+            ctx.restore();
+
+            // Petits chevrons décoratifs
+            drawGDGLogo(ctx, 88, 720, 0.85);
+            drawGDGLogo(ctx, 930, 710, 0.85);
+
+            ctx.restore();
+        }
+
+        /**
+         * Dessine l'avatar circulaire avec bordure quadricolore Google
+         */
+        function drawAvatar(ctx, centerX, centerY, radius, t) {
+            // Halo doux derrière la photo
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, radius + 24, 0, Math.PI * 2);
+            ctx.fillStyle = state.theme === 'dark' ? 'rgba(66, 133, 244, 0.12)' : 'rgba(66, 133, 244, 0.08)';
+            ctx.fill();
+            ctx.restore();
+
+            // Anneau segmenté aux 4 couleurs Google
+            const ringRadius = radius + 11;
+            const segments = [
+                { color: GOOGLE_COLORS.blue, start: -Math.PI * 0.75, end: -Math.PI * 0.25 },
+                { color: GOOGLE_COLORS.red, start: -Math.PI * 0.25, end: Math.PI * 0.25 },
+                { color: GOOGLE_COLORS.yellow, start: Math.PI * 0.25, end: Math.PI * 0.75 },
+                { color: GOOGLE_COLORS.green, start: Math.PI * 0.75, end: Math.PI * 1.25 }
+            ];
+
+            ctx.save();
+            ctx.lineWidth = 11;
+            ctx.lineCap = 'butt';
+            segments.forEach(seg => {
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, ringRadius, seg.start, seg.end);
+                ctx.strokeStyle = seg.color;
+                ctx.stroke();
+            });
+            ctx.restore();
+
+            // Masque circulaire pour la photo du participant
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+            ctx.closePath();
+            ctx.clip();
+
+            if (state.userImage) {
+                const img = state.userImage;
+                const diameter = radius * 2;
+                const baseScale = Math.max(diameter / img.width, diameter / img.height);
+                const finalScale = baseScale * state.zoom;
+                const drawW = img.width * finalScale;
+                const drawH = img.height * finalScale;
+                const drawX = centerX - drawW / 2 + state.offsetX;
+                const drawY = centerY - drawH / 2 + state.offsetY;
+
+                ctx.fillStyle = '#E2E8F0';
+                ctx.fillRect(centerX - radius, centerY - radius, diameter, diameter);
+                ctx.drawImage(img, drawX, drawY, drawW, drawH);
+            } else {
+                // Silhouette stylisée par défaut si aucune photo n'est encore importée
+                const grad = ctx.createLinearGradient(centerX - radius, centerY - radius, centerX + radius, centerY + radius);
+                grad.addColorStop(0, '#DBEAFE');
+                grad.addColorStop(1, '#E0E7FF');
+                ctx.fillStyle = grad;
+                ctx.fillRect(centerX - radius, centerY - radius, radius * 2, radius * 2);
+
+                ctx.fillStyle = '#60A5FA';
+                ctx.beginPath();
+                ctx.arc(centerX, centerY - 26, 48, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.arc(centerX, centerY + 125, 96, Math.PI, 0);
+                ctx.fill();
+
+                ctx.fillStyle = '#1E40AF';
+                ctx.font = '600 18px "Inter", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('Ajoutez votre photo', centerX, centerY + 115);
+            }
+            ctx.restore();
+        }
+
+        /**
+         * Ajuste automatiquement la taille de police pour éviter tout débordement
+         */
+        function drawFittedText(ctx, text, x, y, maxWidth, initialSize, fontWeight, fontFamily, color) {
+            let size = initialSize;
+            ctx.font = `${fontWeight} ${size}px ${fontFamily}`;
+            while (ctx.measureText(text).width > maxWidth && size > 20) {
+                size -= 2;
+                ctx.font = `${fontWeight} ${size}px ${fontFamily}`;
+            }
+            ctx.fillStyle = color;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(text, x, y);
+        }
+
+        /**
+         * Rendu complet du visuel DevFest Kinshasa 2026 sur le Canvas 1080x1080
+         */
+        function renderBadge() {
+            const W = canvas.width;
+            const H = canvas.height;
+            const t = THEMES[state.theme];
+
+            // 1. Fond principal
+            ctx.fillStyle = t.bg;
+            ctx.fillRect(0, 0, W, H);
+
+            // Photo d'arrière-plan 6691.jpg
+            if (state.bgImage && state.bgOpacity > 0) {
+                ctx.save();
+                const img = state.bgImage;
+                const scale = Math.max(W / img.width, H / img.height);
+                const drawW = img.width * scale;
+                const drawH = img.height * scale;
+                const drawX = (W - drawW) / 2;
+                const drawY = (H - drawH) / 2;
+
+                ctx.globalAlpha = state.bgOpacity;
+                ctx.drawImage(img, drawX, drawY, drawW, drawH);
+
+                // Voile de contraste pour garder une lisibilité maximale
+                ctx.globalAlpha = state.theme === 'dark' ? 0.58 : 0.48;
+                ctx.fillStyle = t.bg;
+                ctx.fillRect(0, 0, W, H);
+                ctx.restore();
+            }
+
+            // Décorations géométriques DevFest
+            drawBackgroundDecorations(ctx, t);
+
+            // Carte centrale arrondie
+            const cardMargin = 44;
+            const cardW = W - cardMargin * 2;
+            const cardH = H - cardMargin * 2;
+
+            ctx.save();
+            ctx.shadowColor = 'rgba(15, 23, 42, 0.10)';
+            ctx.shadowBlur = 32;
+            ctx.shadowOffsetY = 12;
+            ctx.globalAlpha = (state.bgImage && state.bgOpacity > 0) ? 0.90 : 1.0;
+            ctx.fillStyle = t.cardBg;
+            roundRect(ctx, cardMargin, cardMargin, cardW, cardH, 40);
+            ctx.fill();
+            ctx.restore();
+
+            ctx.save();
+            ctx.strokeStyle = t.border;
+            ctx.lineWidth = 2;
+            roundRect(ctx, cardMargin, cardMargin, cardW, cardH, 40);
+            ctx.stroke();
+            ctx.restore();
+
+            // 2. EN-TÊTE : Logo GDG Kinshasa + Badge "J'Y SERAI !"
+            drawGDGLogo(ctx, 92, 92, 1.05);
+
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = t.textPrimary;
+            ctx.font = '800 30px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText('GDG Kinshasa', 170, 106);
+
+            ctx.fillStyle = t.textSecondary;
+            ctx.font = '600 18px "Inter", sans-serif';
+            ctx.fillText('Google Developer Groups', 170, 134);
+
+            // Pastille "J'Y SERAI !" en haut à droite
+            const pillW = 216;
+            const pillH = 52;
+            const pillX = W - cardMargin - 44 - pillW;
+            const pillY = 88;
+            ctx.fillStyle = GOOGLE_COLORS.blue;
+            roundRect(ctx, pillX, pillY, pillW, pillH, 26);
+            ctx.fill();
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText("J'Y SERAI !", pillX + pillW / 2, pillY + pillH / 2 + 1);
+
+            // 3. TITRE DE L'ÉVÉNEMENT : DevFest Kinshasa 2026
+            const centerX = W / 2;
+            ctx.textAlign = 'center';
+            ctx.font = '800 62px "Plus Jakarta Sans", sans-serif';
+            const titlePart1 = 'DevFest ';
+            const titlePart2 = 'Kinshasa 2026';
+            const w1 = ctx.measureText(titlePart1).width;
+            const w2 = ctx.measureText(titlePart2).width;
+            const startTitleX = centerX - (w1 + w2) / 2;
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = t.textPrimary;
+            ctx.fillText(titlePart1, startTitleX, 222);
+            ctx.fillStyle = GOOGLE_COLORS.blue;
+            ctx.fillText(titlePart2, startTitleX + w1, 222);
+
+            // Barre quadricolore Google sous le titre
+            const barTotalW = 240;
+            const barStartX = centerX - barTotalW / 2;
+            const barY = 264;
+            const barColors = [GOOGLE_COLORS.blue, GOOGLE_COLORS.red, GOOGLE_COLORS.yellow, GOOGLE_COLORS.green];
+            barColors.forEach((col, i) => {
+                ctx.fillStyle = col;
+                roundRect(ctx, barStartX + i * 62, barY, 54, 7, 3.5);
+                ctx.fill();
+            });
+
+            // 4. PHOTO DU PARTICIPANT
+            const avatarCenterY = 445;
+            const avatarRadius = 148;
+            drawAvatar(ctx, centerX, avatarCenterY, avatarRadius, t);
+
+            // 5. BADGE DE STATUT ACTUEL (affiché uniquement si l'utilisateur a écrit quelque chose)
+            const trimmedStatus = state.status.trim();
+            const hasStatus = trimmedStatus.length > 0;
+
+            if (hasStatus) {
+                const statusText = trimmedStatus.toUpperCase();
+                ctx.font = '800 21px "Plus Jakarta Sans", sans-serif';
+                const measuredStatusW = ctx.measureText(statusText).width;
+                const statusW = Math.min(Math.max(measuredStatusW + 68, 220), 680);
+                const statusH = 48;
+                const statusX = centerX - statusW / 2;
+                const statusY = avatarCenterY + avatarRadius - 20;
+
+                ctx.save();
+                ctx.shadowColor = 'rgba(15, 23, 42, 0.18)';
+                ctx.shadowBlur = 14;
+                ctx.shadowOffsetY = 4;
+                ctx.fillStyle = GOOGLE_COLORS.green;
+                roundRect(ctx, statusX, statusY, statusW, statusH, 24);
+                ctx.fill();
+                ctx.restore();
+
+                drawFittedText(
+                    ctx,
+                    statusText,
+                    centerX,
+                    statusY + statusH / 2 + 1,
+                    statusW - 36,
+                    21,
+                    '800',
+                    '"Plus Jakarta Sans", sans-serif',
+                    '#FFFFFF'
+                );
+            }
+
+            // 6. NOM COMPLET & COMPÉTENCE DU PARTICIPANT
+            const displayName = state.fullName.trim() || 'Votre Nom Complet';
+            const displaySkill = state.skill.trim() || 'Participant DevFest Kinshasa';
+
+            // Ajustement subtil de la hauteur si le badge de statut est masqué
+            const nameY = hasStatus ? 672 : 656;
+            const skillPillY = hasStatus ? 718 : 706;
+
+            drawFittedText(
+                ctx,
+                displayName,
+                centerX,
+                nameY,
+                840,
+                50,
+                '800',
+                '"Plus Jakarta Sans", sans-serif',
+                t.textPrimary
+            );
+
+            // Pilule de compétence / domaine
+            ctx.font = '700 26px "Inter", sans-serif';
+            const skillTextWidth = Math.min(ctx.measureText(displaySkill).width + 64, 820);
+            const skillPillH = 52;
+            const skillPillX = centerX - skillTextWidth / 2;
+
+            ctx.fillStyle = t.pillBg;
+            roundRect(ctx, skillPillX, skillPillY, skillTextWidth, skillPillH, 26);
+            ctx.fill();
+
+            drawFittedText(
+                ctx,
+                displaySkill,
+                centerX,
+                skillPillY + skillPillH / 2 + 1,
+                skillTextWidth - 36,
+                26,
+                '700',
+                '"Inter", sans-serif',
+                t.pillText
+            );
+
+            // 7. BANDEAU INFÉRIEUR : Date, Heure & Lieu officiel
+            const footerH = 176;
+            const footerY = H - cardMargin - footerH;
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(cardMargin, footerY);
+            ctx.lineTo(cardMargin + cardW, footerY);
+            ctx.lineTo(cardMargin + cardW, cardMargin + cardH - 40);
+            ctx.quadraticCurveTo(cardMargin + cardW, cardMargin + cardH, cardMargin + cardW - 40, cardMargin + cardH);
+            ctx.lineTo(cardMargin + 40, cardMargin + cardH);
+            ctx.quadraticCurveTo(cardMargin, cardMargin + cardH, cardMargin, cardMargin + cardH - 40);
+            ctx.closePath();
+            ctx.fillStyle = t.footerBg;
+            ctx.fill();
+            ctx.restore();
+
+            // Liseré coloré Google en haut du bandeau inférieur
+            const stripeW = cardW / 4;
+            barColors.forEach((col, i) => {
+                ctx.fillStyle = col;
+                ctx.fillRect(cardMargin + i * stripeW, footerY, stripeW, 6);
+            });
+
+            // Colonne gauche du footer : Date & Heure
+            const leftColX = cardMargin + 56;
+            ctx.textAlign = 'left';
+            ctx.fillStyle = GOOGLE_COLORS.yellow;
+            ctx.font = '800 17px "Inter", sans-serif';
+            ctx.fillText('DATE & HEURE', leftColX, footerY + 46);
+
+            ctx.fillStyle = t.footerText;
+            ctx.font = '800 28px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText('11 & 12 Décembre 2026 • 10h00', leftColX, footerY + 84);
+
+            ctx.fillStyle = t.footerSub;
+            ctx.font = '500 20px "Inter", sans-serif';
+            ctx.fillText('Deux jours de conférences, codelabs & networking', leftColX, footerY + 122);
+
+            // Séparateur vertical subtil
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(615, footerY + 34);
+            ctx.lineTo(615, footerY + 142);
+            ctx.stroke();
+
+            // Colonne droite du footer : Lieu
+            const rightColX = 645;
+            ctx.fillStyle = GOOGLE_COLORS.green;
+            ctx.font = '800 17px "Inter", sans-serif';
+            ctx.fillText('LIEU DE L\'ÉVÉNEMENT', rightColX, footerY + 46);
+
+            ctx.fillStyle = t.footerText;
+            ctx.font = '800 26px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText('Orange Digital Center', rightColX, footerY + 84);
+
+            ctx.fillStyle = t.footerSub;
+            ctx.font = '600 20px "Inter", sans-serif';
+            ctx.fillText('(ODC) • Kinshasa, RDC', rightColX, footerY + 122);
+        }
+
+        // --- GESTIONNAIRES D'ÉVÉNEMENTS ---
+
+        // Chargement de la photo de profil
+        const photoInput = document.getElementById('photoInput');
+        const dropZone = document.getElementById('dropZone');
+
+        function handleImageFile(file) {
+            if (!file || !file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    state.userImage = img;
+                    state.zoom = 1;
+                    state.offsetX = 0;
+                    state.offsetY = 0;
+                    document.getElementById('zoomRange').value = 1;
+                    document.getElementById('offsetXRange').value = 0;
+                    document.getElementById('offsetYRange').value = 0;
+                    updateSliderLabels();
+                    renderBadge();
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        photoInput.addEventListener('change', (e) => handleImageFile(e.target.files[0]));
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('border-googleBlue', 'bg-blue-50/60');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('border-googleBlue', 'bg-blue-50/60');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('border-googleBlue', 'bg-blue-50/60');
+            if (e.dataTransfer.files.length) {
+                handleImageFile(e.dataTransfer.files[0]);
+            }
+        });
+
+        // Réglages de zoom et recadrage X/Y
+        const zoomRange = document.getElementById('zoomRange');
+        const offsetXRange = document.getElementById('offsetXRange');
+        const offsetYRange = document.getElementById('offsetYRange');
+
+        function updateSliderLabels() {
+            document.getElementById('zoomVal').textContent = `${Math.round(state.zoom * 100)}%`;
+            document.getElementById('offsetXVal').textContent = state.offsetX;
+            document.getElementById('offsetYVal').textContent = state.offsetY;
+        }
+
+        zoomRange.addEventListener('input', (e) => {
+            state.zoom = parseFloat(e.target.value);
+            updateSliderLabels();
+            renderBadge();
+        });
+
+        offsetXRange.addEventListener('input', (e) => {
+            state.offsetX = parseInt(e.target.value, 10);
+            updateSliderLabels();
+            renderBadge();
+        });
+
+        offsetYRange.addEventListener('input', (e) => {
+            state.offsetY = parseInt(e.target.value, 10);
+            updateSliderLabels();
+            renderBadge();
+        });
+
+        document.getElementById('resetPhotoBtn').addEventListener('click', () => {
+            state.zoom = 1;
+            state.offsetX = 0;
+            state.offsetY = 0;
+            zoomRange.value = 1;
+            offsetXRange.value = 0;
+            offsetYRange.value = 0;
+            updateSliderLabels();
+            renderBadge();
+        });
+
+        // Mise à jour en temps réel du nom et de la compétence
+        document.getElementById('fullNameInput').addEventListener('input', (e) => {
+            state.fullName = e.target.value;
+            renderBadge();
+        });
+
+        const skillInput = document.getElementById('skillInput');
+        skillInput.addEventListener('input', (e) => {
+            state.skill = e.target.value;
+            renderBadge();
+        });
+
+        // Boutons de suggestions rapides de compétences
+        document.querySelectorAll('.skill-chip').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const val = btn.getAttribute('data-skill');
+                skillInput.value = val;
+                state.skill = val;
+                renderBadge();
+            });
+        });
+
+        // Mise à jour en temps réel du statut actuel (champ texte libre + suggestions rapides)
+        const statusInput = document.getElementById('statusInput');
+        statusInput.addEventListener('input', (e) => {
+            state.status = e.target.value;
+            renderBadge();
+        });
+
+        document.querySelectorAll('.status-chip').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const val = btn.getAttribute('data-status');
+                statusInput.value = val;
+                state.status = val;
+                renderBadge();
+            });
+        });
+
+        // Sélecteur de thème visuel
+        document.querySelectorAll('.theme-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.theme-btn').forEach(b => {
+                    b.classList.remove('border-googleBlue', 'bg-blue-50/40', 'active');
+                    b.classList.add('border-slate-200', 'bg-white');
+                });
+                btn.classList.remove('border-slate-200', 'bg-white');
+                btn.classList.add('border-googleBlue', 'bg-blue-50/40', 'active');
+                state.theme = btn.getAttribute('data-theme');
+                renderBadge();
+            });
+        });
+
+        // Gestion de la photo d'arrière-plan 6691.jpg
+        const siteBgImg = document.getElementById('siteBgImg');
+        const bgOpacityRange = document.getElementById('bgOpacityRange');
+        const bgOpacityVal = document.getElementById('bgOpacityVal');
+        const localBgNotice = document.getElementById('localBgNotice');
+
+        function loadBackgroundPhoto(src) {
+            const img = new Image();
+            img.onload = () => {
+                state.bgImage = img;
+                siteBgImg.src = src;
+                siteBgImg.classList.remove('hidden');
+                localBgNotice.classList.add('hidden');
+                renderBadge();
+            };
+            img.onerror = () => {
+                state.bgImage = null;
+                siteBgImg.classList.add('hidden');
+                localBgNotice.classList.remove('hidden');
+                renderBadge();
+            };
+            img.src = src;
+        }
+
+        bgOpacityRange.addEventListener('input', (e) => {
+            state.bgOpacity = parseFloat(e.target.value);
+            bgOpacityVal.textContent = `${Math.round(state.bgOpacity * 100)}%`;
+            siteBgImg.style.opacity = Math.min(0.65, state.bgOpacity + 0.12);
+            renderBadge();
+        });
+
+        document.getElementById('customBgInput').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file || !file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => loadBackgroundPhoto(ev.target.result);
+            reader.readAsDataURL(file);
+        });
+
+        document.getElementById('resetBgBtn').addEventListener('click', () => {
+            loadBackgroundPhoto('./6691.jpg');
+        });
+
+        // Notification toast
+        function showToast(msg) {
+            const banner = document.getElementById('toastBanner');
+            document.getElementById('toastMessage').textContent = msg;
+            banner.classList.remove('hidden');
+        }
+
+        function hideToast() {
+            document.getElementById('toastBanner').classList.add('hidden');
+        }
+
+        // Téléchargement du badge en PNG HD (1080x1080)
+        document.getElementById('downloadBtn').addEventListener('click', () => {
+            renderBadge();
+            const safeName = (state.fullName.trim() || 'participant')
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/gi, '-')
+                .replace(/(^-|-$)/g, '');
+            const link = document.createElement('a');
+            link.download = `DevFest-Kinshasa-2026-${safeName}.png`;
+            link.href = canvas.toDataURL('image/png', 1.0);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('Votre badge officiel DevFest Kinshasa 2026 (1080×1080px) a été téléchargé !');
+        });
+
+        // Initialisation au chargement des polices et de la fenêtre
+        window.addEventListener('load', () => {
+            loadBackgroundPhoto('./6691.jpg');
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => renderBadge());
+            } else {
+                renderBadge();
+            }
+        });
+    </script>
+</body>
+</html>
